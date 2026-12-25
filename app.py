@@ -46,6 +46,7 @@ GROQ_MODELS = {
 }
 
 
+
 # ============================================================
 # 2. CUSTOM UI STYLING
 # ============================================================
@@ -54,37 +55,184 @@ st.markdown(
     """
     <style>
 
+    /* Main application background */
     .stApp {
-        background-color: #F7F8FA;
+        background-color: #FFFFFF;
+        color: #172B4D;
     }
 
+    /* Main content area */
+    section.main > div {
+        background-color: #FFFFFF;
+    }
+
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+        max-width: 1250px;
+    }
+
+    /* Sidebar */
     section[data-testid="stSidebar"] {
-        background-color: #EEF1F5;
+        background-color: #EAF0F8;
+        border-right: 1px solid #D5DFEA;
     }
 
+    section[data-testid="stSidebar"] * {
+        color: #172B4D !important;
+    }
+
+    /* Main headings */
+    h1, h2, h3 {
+        color: #172B4D !important;
+        font-weight: 700 !important;
+    }
+
+    /* Main body text */
+    p, label, span, div {
+        color: inherit;
+    }
+
+    .stMarkdown p {
+        color: #344054;
+    }
+
+    /* Application title */
     .main-title {
-        font-size: 32px;
-        font-weight: 700;
-        color: #202938;
+        font-size: 34px;
+        font-weight: 800;
+        color: #172B4D !important;
+        margin-bottom: 8px;
     }
 
+    /* Subtitle */
     .subtitle {
-        color: #667085;
-        font-size: 15px;
+        color: #667085 !important;
+        font-size: 16px;
+        margin-bottom: 25px;
     }
 
-    .source-box {
-        padding: 15px;
+    /* Text input fields */
+    .stTextInput input,
+    .stTextArea textarea,
+    .stChatInput textarea {
+        background-color: #FFFFFF !important;
+        color: #172B4D !important;
+        border: 1px solid #98A2B3 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Dropdowns */
+    div[data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        border: 1px solid #98A2B3 !important;
+        color: #172B4D !important;
+    }
+
+    div[data-baseweb="select"] span {
+        color: #172B4D !important;
+    }
+
+    /* Dropdown options */
+    ul[data-baseweb="menu"] {
+        background-color: #FFFFFF !important;
+    }
+
+    li[role="option"] {
+        color: #172B4D !important;
+        background-color: #FFFFFF !important;
+    }
+
+    li[role="option"]:hover {
+        background-color: #E8F0FE !important;
+    }
+
+    /* Buttons */
+    .stButton > button {
+        background-color: #2457A7 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+    }
+
+    .stButton > button:hover {
+        background-color: #17427F !important;
+        color: #FFFFFF !important;
+    }
+
+    /* File uploader */
+    [data-testid="stFileUploader"] {
+        background-color: #FFFFFF;
+        border: 1px dashed #8295B0;
         border-radius: 10px;
-        background-color: white;
-        border: 1px solid #E4E7EC;
-        margin-bottom: 12px;
+        padding: 10px;
+    }
+
+    [data-testid="stFileUploader"] * {
+        color: #172B4D !important;
+    }
+
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background-color: #F0F4FA;
+        border: 1px solid #D8E1ED;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #475467 !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #172B4D !important;
+    }
+
+    /* Expanders */
+    [data-testid="stExpander"] {
+        background-color: #F8FAFC;
+        border: 1px solid #D8E1ED;
+        border-radius: 10px;
+    }
+
+    /* Chat messages */
+    [data-testid="stChatMessage"] {
+        background-color: #F4F7FB;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    /* Source code / evidence blocks */
+    .stCodeBlock {
+        background-color: #F1F5F9 !important;
+        border: 1px solid #D8E1ED;
+        border-radius: 8px;
+    }
+
+    /* Dividers */
+    hr {
+        border-color: #D8E1ED !important;
+    }
+
+    /* Alerts */
+    [data-testid="stAlert"] {
+        border-radius: 10px;
+    }
+
+    /* Sidebar headings */
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
+        color: #172B4D !important;
     }
 
     </style>
     """,
     unsafe_allow_html=True
 )
+
 
 
 # ============================================================
